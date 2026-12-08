@@ -2,8 +2,8 @@
 Contributors: DaanvandenBergh
 Tags: google, analytics, gtag, minimal, gdpr
 Requires at least: 4.6
-Tested up to: 7.0
-Stable tag: 5.0.3
+Tested up to: 7.2
+Stable tag: 5.0.4
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -76,6 +76,12 @@ For CAOS' FAQ and Troubleshooting, [visit the docs](https://daan.dev/docs/caos-t
 N/A
 
 == Changelog ==
+
+= 5.0.4 =
+* Improved: Tested with WP 7.2.
+* Fixed: in Compatibility Mode, MonsterInsights' Tracking Code test in Site Health always reported multiple tracking codes (critical), because gtag.js is loaded from your own server. It's replaced with a notice explaining this.
+* Fixed: Site Health reported CAOS Pro as a plugin waiting to be updated (critical) whenever it was behind, even when WordPress couldn't update it.
+* Fixed: Gtag Wrapper (Minimal Analytics) sent custom gtag() event parameters without the ep./epn. prefixes, so GA4 dropped them. Currency is now sent as cu, nested parameters (e.g. items) are skipped and event_callback is called.
 
 = 5.0.3 =
 * Tested with WP 7.0.
